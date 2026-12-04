@@ -1,12 +1,13 @@
 import { useLang } from '../context/LanguageContext'
 import { Separator } from '@/components/ui/separator'
 import { Dock, DockIcon } from '@/components/ui/dock'
+import { EMAIL, socialLinks as links } from '../data/content'
 import { Linkedin, Github, Mail } from 'lucide-react'
 
 const socialLinks = [
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/gustavosabino/', icon: Linkedin },
-  { name: 'GitHub', href: 'https://github.com/sabinorush', icon: Github },
-  { name: 'Email', href: 'mailto:gu.sabino@hotmail.com', icon: Mail },
+  { name: 'LinkedIn', href: links.linkedin, icon: Linkedin },
+  { name: 'GitHub', href: links.github, icon: Github },
+  { name: 'Email', href: `mailto:${EMAIL}`, icon: Mail },
 ]
 
 export default function Footer() {

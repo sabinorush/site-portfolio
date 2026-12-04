@@ -102,6 +102,12 @@ html { scroll-behavior: smooth; }
     75% { background-position: 50% 0%; transform: rotate(3deg) scale(1.05); }
     100% { background-position: 0% 50%; transform: rotate(-5deg) scale(0.9); }
   }
+  --animate-site-scroll: site-scroll 14s ease-in-out infinite;
+  @keyframes site-scroll {
+    0%, 12% { transform: translateY(0); }
+    45%, 60% { transform: translateY(calc(-100% + 20rem)); }
+    90%, 100% { transform: translateY(0); }
+  }
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   @keyframes marquee {
