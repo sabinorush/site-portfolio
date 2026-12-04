@@ -108,6 +108,11 @@ html { scroll-behavior: smooth; }
     45%, 60% { transform: translateY(calc(-100% + 20rem)); }
     90%, 100% { transform: translateY(0); }
   }
+  --animate-carousel-progress: carousel-progress var(--duration) linear forwards;
+  @keyframes carousel-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
   @keyframes marquee {

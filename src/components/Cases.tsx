@@ -1,5 +1,5 @@
-import { useState, type KeyboardEvent } from 'react'
-import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { AnimatePresence, motion, useInView, useReducedMotion, type PanInfo } from 'motion/react'
 import { useLang } from '../context/LanguageContext'
 import { cases, clinicChat, type CaseStudy } from '../data/content'
 import { BlurFade } from '@/components/ui/blur-fade'
@@ -11,12 +11,13 @@ import { SiteDemo } from './SiteDemo'
 import { FlowDemo } from './FlowDemo'
 import { CrmDemo } from './CrmDemo'
 import { DashboardDemo } from './DashboardDemo'
-import { Bot, Check, ChevronLeft, ChevronRight, Globe, LayoutDashboard, Plug, Workflow } from 'lucide-react'
+import { Bot, Check, ChevronLeft, ChevronRight, Globe, Hand, LayoutDashboard, Pause, Play, Plug, Workflow } from 'lucide-react'
 
 const icons = { clinic: Bot, pizzeria: Globe, crm: Plug, dashboard: LayoutDashboard, delivery: Workflow } satisfies Record<CaseStudy['id'], unknown>
 
 const SWIPE_PX = 80
 const SLIDE_PX = 60
+const AUTOPLAY_MS = 12000
 
 function Demo({ id }: { id: CaseStudy['id'] }) {
   if (id === 'clinic') return <ChatDemo script={clinicChat} />
@@ -47,6 +48,15 @@ export default function Cases() {
   const { t, l } = useLang()
   const reduceMotion = useReducedMotion()
   const [[index, direction], setPage] = useState<[number, number]>([0, 0])
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const [stopped, setStopped] = useState(false)
+  const [swiped, setSwiped] = useState(false)
+  const regionRef = useRef<HTMLDivElement>(null)
+  const inView = useInView(regionRef, { amount: 0.15 })
+  const autoplay = !reduceMotion && !stopped
+  const running = autoplay && inView && !hovered && !focused && !dragging
   const active = cases[index]
   const ActiveIcon = icons[active.id]
   const total = cases.length
@@ -54,6 +64,7 @@ export default function Cases() {
   const go = (target: number, dir: number) => setPage([(target + total) % total, dir])
   const prev = () => go(index - 1, -1)
   const next = () => go(index + 1, 1)
+  const onPointerEnter = (e: PointerEvent) => e.pointerType === 'mouse' && setHovered(true)
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'ArrowLeft') prev()
@@ -61,8 +72,11 @@ export default function Cases() {
   }
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
-    if (info.offset.x < -SWIPE_PX) next()
-    else if (info.offset.x > SWIPE_PX) prev()
+    setDragging(false)
+    if (Math.abs(info.offset.x) < SWIPE_PX) return
+    setSwiped(true)
+    if (info.offset.x < 0) next()
+    else prev()
   }
 
   const offset = reduceMotion ? 0 : SLIDE_PX
@@ -92,10 +106,38 @@ export default function Cases() {
             role="region"
             aria-roledescription={t('carrossel', 'carousel')}
             aria-label={t('Exemplos de projetos', 'Project examples')}
+            ref={regionRef}
             onKeyDown={onKeyDown}
+            onPointerEnter={onPointerEnter}
+            onPointerLeave={() => setHovered(false)}
+            onFocus={e => e.target.matches(':focus-visible') && setFocused(true)}
+            onBlur={e => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
             className="relative mt-10"
           >
-            <div className="overflow-hidden rounded-2xl border border-border/60 bg-card/30">
+            <div className="mb-3 flex items-center justify-between text-xs text-muted-foreground lg:hidden">
+              <motion.span
+                animate={{ opacity: swiped ? 0 : 1 }}
+                className="flex items-center gap-2"
+                aria-hidden="true"
+              >
+                <motion.span
+                  animate={reduceMotion || swiped ? undefined : { x: [0, -6, 6, 0] }}
+                  transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 0.8, ease: 'easeInOut' }}
+                  className="flex"
+                >
+                  <Hand className="h-4 w-4 text-emerald-400" />
+                </motion.span>
+                {t('Deslize para ver outros exemplos', 'Swipe to see more examples')}
+              </motion.span>
+              <span className="font-semibold tabular-nums text-foreground">
+                {index + 1} / {total}
+              </span>
+            </div>
+
+            <div
+              aria-live={running ? 'off' : 'polite'}
+              className="overflow-hidden rounded-2xl border border-border/60 bg-card/30"
+            >
               <AnimatePresence mode="wait" custom={direction} initial={false}>
                 <motion.div
                   key={active.id}
@@ -111,6 +153,7 @@ export default function Cases() {
                   drag="x"
                   dragConstraints={{ left: 0, right: 0 }}
                   dragElastic={0.15}
+                  onDragStart={() => setDragging(true)}
                   onDragEnd={onDragEnd}
                   className="grid cursor-grab grid-cols-1 items-center gap-10 p-4 active:cursor-grabbing sm:p-6 md:p-10 lg:grid-cols-2 lg:px-16"
                 >
@@ -158,7 +201,7 @@ export default function Cases() {
 
             <div className="mt-6 flex items-center justify-center gap-4">
               <ArrowButton direction="prev" label={prevLabel} onClick={prev} className="lg:hidden" />
-              <div className="flex items-center gap-2">
+              <div className="flex items-center">
                 {cases.map((item, i) => (
                   <button
                     key={item.id}
@@ -166,18 +209,40 @@ export default function Cases() {
                     aria-label={`${l(item.service)}: ${l(item.segment)}`}
                     aria-current={i === index}
                     onClick={() => go(i, i > index ? 1 : -1)}
-                    className="flex h-6 items-center"
+                    className="flex h-10 items-center px-1"
                   >
                     <span
                       className={cn(
-                        'block h-2 rounded-full transition-all',
-                        i === index ? 'w-8 bg-emerald-500' : 'w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70',
+                        'relative block h-2 overflow-hidden rounded-full transition-all',
+                        i === index ? 'w-8 bg-emerald-500/30' : 'w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70',
                       )}
-                    />
+                    >
+                      {i === index && (
+                        <span
+                          key={index}
+                          onAnimationEnd={next}
+                          style={{ '--duration': `${AUTOPLAY_MS}ms`, animationPlayState: running ? 'running' : 'paused' } as CSSProperties}
+                          className={cn(
+                            'absolute inset-0 origin-left rounded-full bg-emerald-500',
+                            autoplay && 'animate-carousel-progress',
+                          )}
+                        />
+                      )}
+                    </span>
                   </button>
                 ))}
               </div>
               <ArrowButton direction="next" label={nextLabel} onClick={next} className="lg:hidden" />
+              {!reduceMotion && (
+                <button
+                  type="button"
+                  onClick={() => setStopped(!stopped)}
+                  aria-label={stopped ? t('Retomar troca automática', 'Resume autoplay') : t('Pausar troca automática', 'Pause autoplay')}
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {stopped ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+                </button>
+              )}
             </div>
           </div>
         </BlurFade>
