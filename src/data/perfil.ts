@@ -96,8 +96,7 @@ export const contato = {
     headline: 'Engenheiro de software back-end',
     actionLabel: 'Ver perfil',
     details: [
-      // Current company after Escale (Mar 2026) is still unknown: kept as pending, shown in the warning color.
-      { label: 'Empresa', value: 'Escale', pending: true },
+      // No company line: the official LinkedIn badge shows whatever the profile says.
       { label: 'Formação', value: 'Faculdade das Américas (FAM)' },
     ],
   },
