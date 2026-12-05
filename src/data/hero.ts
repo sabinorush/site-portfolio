@@ -1,8 +1,9 @@
+import type { ClickEvent } from '@/lib/analytics'
 import { sectionIds, site } from './site'
 
 // Copy of the Figma hero (7:17 desktop, 11:6 mobile). The agent's answers are scripted, from the Estados frame "Agente: respostas" (14:131).
 
-export type TextLink = { label: string; href: string }
+export type TextLink = { label: string; href: string; event?: ClickEvent }
 
 // Plain text, or a link inside the text.
 export type RichText = ReadonlyArray<string | TextLink>
@@ -15,8 +16,8 @@ export type AgentExchange = {
   tool: string
 }
 
-const linkedin: TextLink = { label: 'LinkedIn', href: site.linkedinUrl }
-const github: TextLink = { label: 'GitHub', href: site.githubUrl }
+const linkedin: TextLink = { label: 'LinkedIn', href: site.linkedinUrl, event: 'linkedin' }
+const github: TextLink = { label: 'GitHub', href: site.githubUrl, event: 'github' }
 
 // Shown when the hero comes into view, before any chip is clicked.
 export const openingExchange: AgentExchange = {
@@ -51,7 +52,7 @@ export const suggestedExchanges: AgentExchange[] = [
     question: 'Como faço pra saber mais?',
     answer: [
       'Fala direto com o Gustavo. Ele responde pessoalmente: ',
-      { label: site.email, href: `mailto:${site.email}` },
+      { label: site.email, href: `mailto:${site.email}`, event: 'email' },
       ' · ',
       linkedin,
       ' · ',

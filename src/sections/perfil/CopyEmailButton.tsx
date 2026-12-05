@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/Button'
+import { trackClick } from '@/lib/analytics'
 
 const FEEDBACK_MS = 2000
 
@@ -36,6 +37,7 @@ export function CopyEmailButton({ email, label, copiedLabel, copiedAnnouncement,
       <Button
         variant="secondary"
         onClick={copy}
+        {...trackClick('copiar-email', 'contato')}
         aria-label={label}
         label={
           // Both labels share one grid cell so the button keeps the width of the longer one.

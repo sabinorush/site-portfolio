@@ -1,4 +1,5 @@
 import { site } from '@/data/site'
+import { trackClick } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 import { Avatar } from './Avatar'
 import { Button } from './Button'
@@ -52,7 +53,14 @@ export function LinkedInBadge({
         ))}
       </dl>
       <div className="flex pt-3">
-        <Button variant="secondary" label={actionLabel} href={profileUrl} target="_blank" rel="noopener noreferrer" />
+        <Button
+          variant="secondary"
+          label={actionLabel}
+          href={profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          {...trackClick('linkedin', 'cartao')}
+        />
       </div>
     </div>
   )

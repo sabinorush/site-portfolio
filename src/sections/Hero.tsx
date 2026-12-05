@@ -1,4 +1,5 @@
 import { Button } from '@/components/Button'
+import { trackClick } from '@/lib/analytics'
 import { Container } from '@/components/Container'
 import { hero } from '@/data/hero'
 import { AgentChat } from './hero/AgentChat'
@@ -21,8 +22,13 @@ export function Hero() {
               {hero.lead.after}
             </p>
             <div className="flex flex-wrap gap-2.5">
-              <Button label={hero.primaryAction.label} href={hero.primaryAction.href} />
-              <Button variant="secondary" label={hero.secondaryAction.label} href={hero.secondaryAction.href} />
+              <Button label={hero.primaryAction.label} href={hero.primaryAction.href} {...trackClick('contato', 'topo')} />
+              <Button
+                variant="secondary"
+                label={hero.secondaryAction.label}
+                href={hero.secondaryAction.href}
+                {...trackClick('curriculo', 'topo')}
+              />
             </div>
           </div>
           <AgentChat className="lg:w-150 lg:shrink-0" />
@@ -30,7 +36,7 @@ export function Hero() {
         <p className="border-t border-border-default pt-5 text-body-s text-text-primary">
           {hero.proof.lead}
           <span className="text-text-secondary">
-            <RichText parts={hero.proof.rest} />
+            <RichText parts={hero.proof.rest} place="topo" />
           </span>
         </p>
       </Container>

@@ -5,6 +5,7 @@ import { Container } from '@/components/Container'
 import { Tag } from '@/components/Tag'
 import { experiencia } from '@/data/perfil'
 import { sectionIds, site } from '@/data/site'
+import { trackClick } from '@/lib/analytics'
 import { ChipGroupList } from './perfil/ChipGroupList'
 import { Timeline } from './perfil/Timeline'
 
@@ -34,13 +35,20 @@ export function Experiencia() {
             </h2>
             <p className="text-body-l text-text-secondary">{experiencia.lead}</p>
             <div className="flex flex-wrap gap-2.5">
-              <Button label={experiencia.linkedinLabel} href={site.linkedinUrl} target="_blank" rel="noopener noreferrer" />
+              <Button
+                label={experiencia.linkedinLabel}
+                href={site.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...trackClick('linkedin', 'experiencia')}
+              />
               <Button
                 variant="secondary"
                 label={experiencia.githubLabel}
                 href={site.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                {...trackClick('github', 'experiencia')}
               />
             </div>
             {experiencia.chipGroups.map((group) => (

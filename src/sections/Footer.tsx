@@ -9,7 +9,7 @@ export function Footer() {
       <Container className="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
         <p>{footer.signature}</p>
         <p>
-          <RichText parts={footer.links} linkClassName="underline" />
+          <RichText parts={footer.links} place="rodape" linkClassName="underline" />
         </p>
       </Container>
     </footer>
