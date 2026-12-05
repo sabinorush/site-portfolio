@@ -2,7 +2,7 @@
 
 Site de um engenheiro de software back-end com laboratório de soluções: serve de currículo para recrutadores e explica, por dentro, soluções para pequenas e médias empresas (agente de IA no WhatsApp, integração com CRM e sistemas sob medida).
 
-**No ar:** https://site-portfolio.pages.dev (Cloudflare Pages, deploy a cada push na `main`).
+**No ar:** https://site-portfolio-3b0.pages.dev (Cloudflare Pages, deploy a cada push na `main`).
 
 ## Stack
 
