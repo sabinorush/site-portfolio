@@ -39,38 +39,90 @@ export type LocalSiteMock = {
   page: { name: string; info: string; services: { name: string; price: string }[]; primaryAction: string; secondaryAction: string }
 }
 
-export type CrmMock = {
-  kind: 'crm'
-  landing: { eyebrow: string; title: string; fields: string[]; action: string }
-  lead: { heading: string; name: string; details: string[] }
-}
-
 export type LogMock = {
   kind: 'log'
   rows: { time: string; text: string }[]
 }
 
-export type ProductMock = StoreMock | LocalSiteMock | CrmMock | LogMock
+export type ProductMock = StoreMock | LocalSiteMock | LogMock
 
-export type Solution = {
+export type Product = {
+  title: string
+  /** Panel meta. The store panel has tabs instead (see StoreMock.tabs). */
+  meta?: string
+  mock: ProductMock
+  kpis: Kpi[]
+}
+
+export type CrmColumnId = 'novo' | 'qualificado' | 'proposta'
+export type CrmCardId = 'juliana' | 'pedro' | 'camila' | 'lucas'
+
+export type JourneyFrame = {
+  /** empty: placeholders only; typing: the fields fill in one character at a time; sent: the form was sent. */
+  form: 'empty' | 'typing' | 'sent'
+  /** Cards of each column, top to bottom. */
+  columns: Record<CrmColumnId, CrmCardId[]>
+  /** What the CRM knows about the lead at this point (detail line of the moving card). */
+  activeDetail: string
+  /** How many log entries have happened by this frame. */
+  logCount: number
+}
+
+export type LeadJourney = {
+  title: string
+  controls: { pause: string; resume: string; replay: string }
+  page: {
+    label: string
+    url: string
+    eyebrow: string
+    title: string
+    /** A picked field is a select: it fills in at once instead of being typed. */
+    fields: { placeholder: string; value: string; picked?: boolean }[]
+    action: string
+    sent: string
+  }
+  crm: { label: string; meta: string }
+  columns: { id: CrmColumnId; label: string }[]
+  cards: Record<CrmCardId, { name: string; detail: string }>
+  /** The card the lead from the form becomes; it moves through the funnel and is highlighted. */
+  activeCard: CrmCardId
+  log: { time: string; text: string }[]
+  frames: JourneyFrame[]
+}
+
+export type Decisions = { title: string; items: { point: string; reason: string }[]; stack: string }
+
+type SolutionBase = {
   id: SolutionId
   title: string
   challenge: string
   flow: FlowNodeProps[]
-  product: {
-    title: string
-    /** Panel meta. The store panel has tabs instead (see StoreMock.tabs). */
-    meta?: string
-    mock: ProductMock
-    kpis: Kpi[]
-  }
   problems: { title: string; rows: { problem: string; solution: string }[] }
-  layers: { title: string; meta: string; items: Omit<LayerCellProps, 'as' | 'className'>[] }
+  layers: {
+    title: string
+    meta: string
+    /** Cells per row from lg up; 4 when left out. */
+    columns?: number
+    items: Omit<LayerCellProps, 'as' | 'className'>[]
+  }
   metrics?: { title: string; meta: string; rows: Omit<MetricProps, 'className'>[][] }
   alerts?: { title: string; meta: string; bot: string; items: { tone: TelegramAlertTone; message: string; time: string }[] }
   /** Card shown in "Outros sistemas" while another solution is open. */
   offer: { title: string; body: string; chain: string }
 }
+
+export type Solution = SolutionBase &
+  (
+    | {
+        /** Product panel next to the problems. */
+        product: Product
+      }
+    | {
+        /** Animated lead journey above the problems, with the technical decisions next to them. */
+        journey: LeadJourney
+        decisions: Decisions
+      }
+  )
 
 const core = 'Núcleo'
 
@@ -308,39 +360,86 @@ const siteUmaPagina: Solution = {
   },
 }
 
+const beforeLead: JourneyFrame['columns'] = { novo: ['pedro'], qualificado: ['camila'], proposta: ['lucas'] }
+
+// Figma 44:3 desktop, 45:97 mobile; journey frames 46:190 on the Estados page.
 const siteCrm: Solution = {
   id: 'site-crm',
-  title: 'Site que entrega leads prontos para o CRM',
+  title: 'Lead do site entra no CRM sozinho, já qualificado',
   challenge:
-    'Uma escola de idiomas investe em anúncios no Google e no Instagram, mas não sabe qual campanha vira matrícula. O formulário do site cai num e-mail que ninguém olha no fim de semana.',
+    'Uma escola de idiomas investe em anúncios no Google e no Instagram, mas o formulário do site cai num e-mail que ninguém olha no fim de semana. O lead só entra no CRM quando alguém lembra de cadastrar, e muitos esfriam antes do primeiro contato.',
   flow: [
     { title: 'Anúncio ou busca', detail: 'Google Ads · Instagram' },
-    { title: 'Landing page', detail: 'curso, preço, aula grátis' },
-    { title: 'Formulário', detail: 'nome, WhatsApp, curso + origem' },
-    { title: 'Integração', detail: 'webhook → fila → API do CRM', type: 'ai', badge: core },
-    { title: 'Vendedor avisado', detail: 'lead no CRM + aviso na hora' },
+    { title: 'Landing page', detail: 'formulário de 3 campos + origem' },
+    { title: 'Criado no CRM', detail: 'webhook → fila → API do CRM' },
+    { title: 'Agente qualifica', detail: 'nível, objetivo e horário no WhatsApp', type: 'ai', badge: 'IA' },
+    { title: 'Vendedor avisado', detail: 'card movido + resumo no WhatsApp' },
   ],
-  product: {
-    title: 'Página e lead',
-    meta: 'Landing · CRM',
-    mock: {
-      kind: 'crm',
-      landing: {
-        eyebrow: 'Aula experimental grátis',
-        title: 'Inglês para negócios em 6 meses',
-        fields: ['Nome', 'WhatsApp', 'Curso: Inglês para negócios'],
-        action: 'Quero minha aula',
-      },
-      lead: {
-        heading: 'Novo lead no CRM · 09:12',
-        name: 'Juliana Alves',
-        details: ['origem: google / cpc', 'campanha: ingles-negocios', 'curso: Inglês para negócios', 'vendedor: Rafael · avisado'],
-      },
+  journey: {
+    title: 'Jornada do lead',
+    controls: { pause: 'Pausar', resume: 'Continuar', replay: 'Repetir' },
+    page: {
+      label: 'Landing page',
+      url: 'escola.com.br/ingles-negocios',
+      eyebrow: 'Aula experimental grátis',
+      title: 'Inglês para negócios em 6 meses',
+      fields: [
+        { placeholder: 'Nome', value: 'Juliana Alves' },
+        { placeholder: 'WhatsApp', value: '(11) 98765-4321' },
+        { placeholder: 'Curso: Inglês para negócios', value: 'Curso: Inglês para negócios', picked: true },
+      ],
+      action: 'Quero minha aula',
+      sent: 'Recebido ✓',
     },
-    kpis: [
-      { label: 'Origem', value: 'em todo lead' },
-      { label: 'Aviso', value: 'em minutos' },
-      { label: 'Duplicados', value: 'barrados' },
+    crm: { label: 'CRM', meta: 'funil de matrículas' },
+    columns: [
+      { id: 'novo', label: 'Novo lead' },
+      { id: 'qualificado', label: 'Qualificado' },
+      { id: 'proposta', label: 'Proposta' },
+    ],
+    cards: {
+      juliana: { name: 'Juliana', detail: '' },
+      pedro: { name: 'Pedro', detail: 'Espanhol · aguardando' },
+      camila: { name: 'Camila', detail: 'Inglês · intermediário · manhã' },
+      lucas: { name: 'Lucas', detail: 'Proposta enviada ontem' },
+    },
+    activeCard: 'juliana',
+    log: [
+      { time: '09:12', text: 'Juliana enviou o formulário da página de Inglês para negócios' },
+      { time: '09:12', text: 'Lead criado no CRM com origem google / cpc e campanha ingles-negocios' },
+      { time: '09:13', text: 'Agente qualificou no WhatsApp: nível intermediário, aulas à noite' },
+      { time: '09:14', text: 'Vendedor Rafael avisado com o resumo da conversa' },
+      { time: '09:20', text: 'Proposta enviada; follow-up agendado para daqui a 2 dias' },
+    ],
+    // Figma frames 0–5; "typing" sits between frames 0 and 1.
+    frames: [
+      { form: 'empty', columns: beforeLead, activeDetail: '', logCount: 0 },
+      { form: 'typing', columns: beforeLead, activeDetail: '', logCount: 0 },
+      { form: 'sent', columns: beforeLead, activeDetail: '', logCount: 1 },
+      {
+        form: 'sent',
+        columns: { novo: ['juliana', 'pedro'], qualificado: ['camila'], proposta: ['lucas'] },
+        activeDetail: 'Inglês para negócios · google / cpc',
+        logCount: 2,
+      },
+      {
+        form: 'sent',
+        columns: { novo: ['pedro'], qualificado: ['juliana', 'camila'], proposta: ['lucas'] },
+        activeDetail: 'Intermediário · aulas à noite',
+        logCount: 3,
+      },
+      {
+        form: 'sent',
+        columns: { novo: ['pedro'], qualificado: ['juliana', 'camila'], proposta: ['lucas'] },
+        activeDetail: 'Intermediário · noite · Rafael',
+        logCount: 4,
+      },
+      {
+        form: 'sent',
+        columns: { novo: ['pedro'], qualificado: ['camila'], proposta: ['juliana', 'lucas'] },
+        activeDetail: 'Intermediário · noite · Rafael',
+        logCount: 5,
+      },
     ],
   },
   problems: {
@@ -351,14 +450,28 @@ const siteCrm: Solution = {
         solution: '→ Origem, campanha e anúncio gravados em cada lead, do clique até a matrícula.',
       },
       { problem: 'Formulário cai num e-mail esquecido', solution: '→ Lead criado no CRM na hora, sem ninguém digitar nada.' },
-      { problem: 'Lead esfria no fim de semana', solution: '→ Vendedor avisado em minutos, com o que a pessoa preencheu.' },
-      { problem: 'Formulário longo afasta', solution: '→ Três campos, validação na hora e o resto perguntado na conversa.' },
+      {
+        problem: 'Lead esfria no fim de semana',
+        solution: '→ O agente responde na hora, qualifica e avisa o vendedor com o resumo.',
+      },
+      { problem: 'Formulário longo afasta', solution: '→ Três campos; o resto o agente pergunta na conversa.' },
       { problem: 'Spam e lead repetido', solution: '→ Proteção contra robôs, e o mesmo telefone nunca vira dois leads.' },
     ],
   },
+  decisions: {
+    title: 'Decisões técnicas',
+    items: [
+      { point: 'Webhooks idempotentes.', reason: 'O mesmo telefone nunca vira dois leads.' },
+      { point: 'Fila com nova tentativa para a API do CRM.', reason: 'Instabilidade do CRM não perde lead.' },
+      { point: 'Uma camada por CRM.', reason: 'Trocar RD Station por HubSpot, Pipedrive ou Kommo não mexe no resto.' },
+    ],
+    stack:
+      'Next.js · NestJS · Webhooks · Fila de jobs · WhatsApp API · RD Station · HubSpot · Pipedrive · Kommo · PostgreSQL',
+  },
   layers: {
     title: 'Arquitetura em camadas',
-    meta: '4 camadas',
+    meta: '5 camadas',
+    columns: 5,
     items: [
       {
         layer: 'Landing page',
@@ -373,7 +486,12 @@ const siteCrm: Solution = {
       {
         layer: 'Integração com o CRM',
         description: 'Webhook entra numa fila e vai para a API do CRM com nova tentativa; nunca entra duas vezes.',
-        tools: 'Node.js · fila · RD Station',
+        tools: 'NestJS · fila · RD Station',
+      },
+      {
+        layer: 'Agente de qualificação',
+        description: 'Conversa no WhatsApp, grava nível, objetivo e horário no card e move o lead no funil.',
+        tools: 'LLM · WhatsApp API · CRM',
       },
       {
         layer: 'Medição',
@@ -382,44 +500,10 @@ const siteCrm: Solution = {
       },
     ],
   },
-  metrics: {
-    title: 'Leads que eu acompanho',
-    meta: 'valores de exemplo',
-    rows: [
-      [
-        { label: 'Leads no mês', value: '128', hint: 'site e anúncios' },
-        { label: 'Google Ads', value: '46', hint: 'R$ 18 por lead' },
-        { label: 'Instagram', value: '39', hint: 'R$ 22 por lead' },
-      ],
-      [
-        { label: 'Orgânico', value: '31', hint: 'busca e indicação' },
-        { label: 'Primeiro contato', value: '6 min', hint: 'meta: até 15 min' },
-        { label: 'Viraram matrícula', value: '17', hint: '13% dos leads' },
-      ],
-    ],
-  },
-  alerts: {
-    title: 'Avisos para o vendedor',
-    meta: 'exemplo',
-    bot: 'Leads da escola',
-    items: [
-      {
-        tone: 'resolved',
-        message: 'Novo lead: Juliana, Inglês para negócios. Origem: Google Ads, campanha ingles-negocios.',
-        time: '09:12',
-      },
-      { tone: 'warning', message: 'Juliana está sem contato há 15 min. Passando para o próximo vendedor.', time: '09:27' },
-      {
-        tone: 'resolved',
-        message: 'Matrícula fechada: Juliana, Inglês para negócios. Conversão enviada ao Google Ads.',
-        time: '16:40',
-      },
-    ],
-  },
   offer: {
     title: 'Site + CRM',
-    body: 'Todo formulário do site vira lead no CRM, com origem e campanha, e o vendedor é avisado na hora.',
-    chain: 'formulário → webhook → CRM',
+    body: 'Todo formulário do site vira lead no CRM, qualificado pelo agente, e o vendedor é avisado na hora.',
+    chain: 'formulário → CRM → agente',
   },
 }
 
