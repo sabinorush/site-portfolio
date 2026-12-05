@@ -79,12 +79,13 @@ export function CaseSobMedida() {
 
           <div className="flex flex-col gap-2.5">
             <p className="text-caption text-text-secondary">{intro.tabsLabel}</p>
-            <div role="tablist" aria-label={intro.tabsName} onKeyDown={onTabKeyDown} className="flex flex-wrap gap-2">
+            <div role="tablist" aria-label={intro.tabsName} onKeyDown={onTabKeyDown} className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3">
               {solutions.map((s) => (
                 <SolutionTab
                   key={s.id}
                   id={tabId(s.id)}
                   label={s.offer.title}
+                  chain={s.offer.chain}
                   selected={s.id === solution.id}
                   aria-controls={panelId}
                   onClick={() => select(s.id)}
