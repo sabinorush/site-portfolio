@@ -3,6 +3,25 @@
 @import "@fontsource-variable/geist-mono";
 
 /*
+  The @fontsource subsets leave out the Arrows block, so "→" fell back to another font. These faces add
+  only that range from the full Geist files (geist npm package 1.9.2, SIL Open Font License).
+*/
+@font-face {
+  font-family: "Geist Variable";
+  src: url("./assets/fonts/Geist-Variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2190-21FF;
+}
+@font-face {
+  font-family: "Geist Mono Variable";
+  src: url("./assets/fonts/GeistMono-Variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2190-21FF;
+}
+
+/*
   Tokens from the Figma file "Fundamentos" page (variables Color, Spacing and the text styles).
   Utility names follow the Figma variable path: color/bg/page -> bg-bg-page, color/text/secondary -> text-text-secondary,
   color/border/default -> border-border-default. Spacing uses Tailwind's default 4px scale, which matches
