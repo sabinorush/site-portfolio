@@ -31,7 +31,7 @@ export function SolutionView({ solution, others, othersTitle, offerAction, onSel
 
   return (
     <div className="flex flex-col gap-7">
-      <CaseHeader title={solution.title} challenge={solution.challenge} headingId={headingId} />
+      <CaseHeader title={solution.title} challenge={solution.challenge} headingId={headingId} titleAs="h3" />
 
       <FlowDiagram nodes={solution.flow} />
 
@@ -39,7 +39,7 @@ export function SolutionView({ solution, others, othersTitle, offerAction, onSel
 
       <div className="flex flex-col gap-5 lg:flex-row">
         {'product' in solution && <ProductPanel product={solution.product} />}
-        <Panel title={solution.problems.title} className="lg:min-w-0 lg:flex-1">
+        <Panel titleAs="h4" title={solution.problems.title} className="lg:min-w-0 lg:flex-1">
           <ul className="divide-y divide-border-default">
             {solution.problems.rows.map((row) => (
               <ProblemSolutionRow key={row.problem} as="li" problem={row.problem} solution={row.solution} />
@@ -49,14 +49,14 @@ export function SolutionView({ solution, others, othersTitle, offerAction, onSel
         {'decisions' in solution && <DecisionsPanel decisions={solution.decisions} />}
       </div>
 
-      <Panel title={solution.layers.title} meta={solution.layers.meta}>
+      <Panel titleAs="h4" title={solution.layers.title} meta={solution.layers.meta}>
         <LayerGrid layers={solution.layers.items} columns={solution.layers.columns ?? 4} />
       </Panel>
 
       {(metrics || alerts) && (
         <div className="flex flex-col gap-5 lg:flex-row">
           {metrics && (
-            <Panel title={metrics.title} meta={metrics.meta} className={alerts ? 'lg:w-170 lg:shrink-0' : 'lg:flex-1'}>
+            <Panel titleAs="h4" title={metrics.title} meta={metrics.meta} className={alerts ? 'lg:w-170 lg:shrink-0' : 'lg:flex-1'}>
               {metrics.rows.map((row, i) => (
                 <div key={i} className={cn('flex flex-col lg:flex-1 lg:flex-row', i > 0 && 'border-t border-border-default')}>
                   {row.map((metric) => (
@@ -67,7 +67,7 @@ export function SolutionView({ solution, others, othersTitle, offerAction, onSel
             </Panel>
           )}
           {alerts && (
-            <Panel title={alerts.title} meta={alerts.meta} className="lg:min-w-0 lg:flex-1">
+            <Panel titleAs="h4" title={alerts.title} meta={alerts.meta} className="lg:min-w-0 lg:flex-1">
               <ul className="flex flex-col gap-2.5 p-4">
                 {alerts.items.map((alert) => (
                   <li key={alert.time + alert.message}>
@@ -102,7 +102,7 @@ export function SolutionView({ solution, others, othersTitle, offerAction, onSel
 
 function DecisionsPanel({ decisions }: { decisions: Decisions }) {
   return (
-    <Panel title={decisions.title} className="lg:min-w-0 lg:flex-1">
+    <Panel titleAs="h4" title={decisions.title} className="lg:min-w-0 lg:flex-1">
       <div className="flex flex-col gap-3.5 p-4">
         <ul className="flex flex-col gap-3.5">
           {decisions.items.map((item) => (
