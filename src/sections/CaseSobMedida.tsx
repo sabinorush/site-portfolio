@@ -10,7 +10,8 @@ import { SolutionView } from './case-sob-medida/SolutionView'
   Case "Sistema sob medida" (Figma 54:8 desktop, 54:148 mobile): an opening with the section title, three promises
   and one tab per solution, then the open solution. A tab swaps the content in place. A card in "Outros sistemas",
   at the end of the solution, swaps it too, then scrolls back to the top of the section and moves focus to the new
-  solution title.
+  solution title. Those cards list the solutions already seen first, most recent first, so the ones still to see
+  are at the end; the tabs keep their order so nothing moves under the pointer.
 */
 export function CaseSobMedida() {
   const { intro, solutions, defaultSolution, othersTitle, offerAction } = caseSobMedida
@@ -20,16 +21,23 @@ export function CaseSobMedida() {
   const panelId = `${baseId}-painel`
   const tabId = (id: SolutionId) => `${baseId}-aba-${id}`
   const [currentId, setCurrentId] = useState<SolutionId>(defaultSolution)
+  // Solutions opened so far, most recent first; the open one is always the first.
+  const [seen, setSeen] = useState<SolutionId[]>([defaultSolution])
   const [switched, setSwitched] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
   const pendingFocus = useRef(false)
   const reduceMotion = useReducedMotion()
 
   const solution = solutions.find((s) => s.id === currentId) ?? solutions[0]
-  const others = solutions.filter((s) => s.id !== solution.id)
+  const byId = (id: SolutionId) => solutions.find((s) => s.id === id)
+  const others = [
+    ...seen.slice(1).flatMap((id) => byId(id) ?? []),
+    ...solutions.filter((s) => !seen.includes(s.id)),
+  ]
 
   function select(id: SolutionId) {
     setCurrentId(id)
+    setSeen((previous) => [id, ...previous.filter((seenId) => seenId !== id)])
     setSwitched(true)
   }
 
