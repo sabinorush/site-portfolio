@@ -2,7 +2,6 @@ import { Header } from '@/sections/Header'
 import { Hero } from '@/sections/Hero'
 import { SolutionsIntro } from '@/sections/SolutionsIntro'
 import { CaseAgente } from '@/sections/CaseAgente'
-import { CaseCrm } from '@/sections/CaseCrm'
 import { CaseSobMedida } from '@/sections/CaseSobMedida'
 import { Ciclo } from '@/sections/Ciclo'
 import { Experiencia } from '@/sections/Experiencia'
@@ -17,7 +16,6 @@ export default function App() {
         <Hero />
         <SolutionsIntro />
         <CaseAgente />
-        <CaseCrm />
         <CaseSobMedida />
         <Ciclo />
         <Experiencia />

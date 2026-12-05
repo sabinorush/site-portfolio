@@ -5,7 +5,7 @@ import { caseSobMedida, type SolutionId } from '@/data/case-sob-medida'
 import { SolutionView } from './case-sob-medida/SolutionView'
 
 /*
-  Case "Sistema sob medida": shows one of three solutions. Picking another one in "Outros sistemas" swaps the
+  Case "Sistema sob medida": shows one of four solutions. Picking another one in "Outros sistemas" swaps the
   content, scrolls back to the top of the section and moves focus to the new title.
 */
 export function CaseSobMedida() {

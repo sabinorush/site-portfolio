@@ -5,27 +5,16 @@ import { FlowConnector } from '@/components/FlowConnector'
 import { KanbanCard } from '@/components/KanbanCard'
 import { LogRow } from '@/components/LogRow'
 import { PanelHeader } from '@/components/PanelHeader'
-import { caseCrm, type CrmCardId, type JourneyFrame } from '@/data/case-crm'
+import type { CrmCardId, JourneyFrame, LeadJourney as LeadJourneyData } from '@/data/case-sob-medida'
 import { cn } from '@/lib/utils'
 
-const { journey } = caseCrm
-const { frames, page, activeCard } = journey
-const lastFrame = frames.length - 1
 // How long each frame stays on screen before the next one, in ms. The typing frame ends when the typing does.
 const frameDuration = [900, 0, 1400, 1800, 2000, 1800]
 const typeDelay = 45
 const spring = { type: 'spring', stiffness: 260, damping: 30 } as const
 
-// Typing happens one character per step over the typed fields, then one more step picks the select fields.
-const typedChars = page.fields.reduce((sum, field) => sum + (field.picked ? 0 : field.value.length), 0)
-const typingSteps = typedChars + 1
-// Where each typed field starts in that sequence of characters.
-const fieldStarts = page.fields.map((_, i) =>
-  page.fields.slice(0, i).reduce((sum, field) => sum + (field.picked ? 0 : field.value.length), 0),
-)
-// The moving card is not in the CRM before the form is sent. Below lg, where the columns stack, an invisible card
-// holds its height at the end of the first column; from lg the page column is taller than the kanban anyway.
-const ghostDetail = frames.find((f) => f.activeDetail)?.activeDetail ?? ''
+type Field = LeadJourneyData['page']['fields'][number]
+const typedLength = (fields: Field[]) => fields.reduce((sum, field) => sum + (field.picked ? 0 : field.value.length), 0)
 
 /*
   "Jornada do lead" panel: the landing page form fills in and is sent, the lead is born in "Novo lead", the AI agent
@@ -34,7 +23,16 @@ const ghostDetail = frames.find((f) => f.activeDetail)?.activeDetail ?? ''
   it starts on the last frame and replays without movement or typing. Log rows and the card that has not arrived
   yet keep their space (invisible) so the page below does not jump.
 */
-export function LeadJourney({ className }: { className?: string }) {
+export function LeadJourney({ journey, className }: { journey: LeadJourneyData; className?: string }) {
+  const { frames, page, activeCard } = journey
+  const lastFrame = frames.length - 1
+  // Typing happens one character per step over the typed fields, then one more step picks the select fields.
+  const typedChars = typedLength(page.fields)
+  const typingSteps = typedChars + 1
+  // The moving card is not in the CRM before the form is sent. Below lg, where the columns stack, an invisible card
+  // holds its height at the end of the first column; from lg the page column is taller than the kanban anyway.
+  const ghostDetail = frames.find((f) => f.activeDetail)?.activeDetail ?? ''
+
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { amount: 0.25 })
   const reduceMotion = useReducedMotion()
@@ -60,7 +58,7 @@ export function LeadJourney({ className }: { className?: string }) {
       timer = setTimeout(next, frameDuration[frame])
     }
     return () => clearTimeout(timer)
-  }, [playing, frame, typed, current.form, reduceMotion])
+  }, [playing, frame, typed, current.form, reduceMotion, frames, typedChars, typingSteps])
 
   const { controls } = journey
   const control = done
@@ -103,7 +101,7 @@ export function LeadJourney({ className }: { className?: string }) {
           <p className="flex justify-between gap-2 text-caption text-text-secondary">
             <span>{page.label}</span> <span className="min-w-0 truncate">{page.url}</span>
           </p>
-          <LandingPage form={current.form} typed={typed} />
+          <LandingPage page={page} form={current.form} typed={typed} typingSteps={typingSteps} />
         </div>
 
         <div className="flex justify-center lg:items-center">
@@ -175,13 +173,16 @@ export function LeadJourney({ className }: { className?: string }) {
 }
 
 // The school's landing page as the visitor fills it in. A picture of the client's page, so nothing in it is an action.
-function LandingPage({ form, typed }: { form: JourneyFrame['form']; typed: number }) {
+type LandingPageProps = { page: LeadJourneyData['page']; form: JourneyFrame['form']; typed: number; typingSteps: number }
+
+function LandingPage({ page, form, typed, typingSteps }: LandingPageProps) {
   const fields = page.fields.map((field, i) => {
+    const start = typedLength(page.fields.slice(0, i))
     let shown = ''
     if (form === 'sent') shown = field.value
     else if (form === 'typing') {
       if (field.picked) shown = typed >= typingSteps ? field.value : ''
-      else shown = field.value.slice(0, Math.max(0, typed - fieldStarts[i]))
+      else shown = field.value.slice(0, Math.max(0, typed - start))
     }
     const typing = form === 'typing' && !field.picked && shown.length > 0 && shown.length < field.value.length
     return { placeholder: field.placeholder, shown, typing }

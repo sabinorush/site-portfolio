@@ -1,4 +1,5 @@
 import { CaseHeader } from '@/components/CaseHeader'
+import { DecisionItem } from '@/components/DecisionItem'
 import { FlowDiagram } from '@/components/FlowDiagram'
 import { LayerGrid } from '@/components/LayerGrid'
 import { Metric } from '@/components/Metric'
@@ -6,8 +7,9 @@ import { OfferCard } from '@/components/OfferCard'
 import { Panel } from '@/components/Panel'
 import { ProblemSolutionRow } from '@/components/ProblemSolutionRow'
 import { TelegramAlert } from '@/components/TelegramAlert'
-import type { Solution, SolutionId } from '@/data/case-sob-medida'
+import type { Decisions, Solution, SolutionId } from '@/data/case-sob-medida'
 import { cn } from '@/lib/utils'
+import { LeadJourney } from './LeadJourney'
 import { ProductPanel } from './ProductPanel'
 
 type SolutionViewProps = {
@@ -20,8 +22,9 @@ type SolutionViewProps = {
 }
 
 /*
-  One solution of the case (Figma 9:184 desktop, 11:153 mobile): header, flow, "Produto" band, architecture,
-  observability (when the solution has it) and the cards of the other solutions.
+  One solution of the case (Figma 9:184 desktop, 11:153 mobile): header, flow, "Produto" band (product panel and
+  problems, or for Site + CRM the lead journey above problems and decisions), architecture, observability (when the
+  solution has it) and the cards of the other solutions.
 */
 export function SolutionView({ solution, others, othersTitle, offerAction, onSelect, headingId }: SolutionViewProps) {
   const { metrics, alerts } = solution
@@ -32,8 +35,10 @@ export function SolutionView({ solution, others, othersTitle, offerAction, onSel
 
       <FlowDiagram nodes={solution.flow} />
 
+      {'journey' in solution && <LeadJourney journey={solution.journey} />}
+
       <div className="flex flex-col gap-5 lg:flex-row">
-        <ProductPanel product={solution.product} />
+        {'product' in solution && <ProductPanel product={solution.product} />}
         <Panel title={solution.problems.title} className="lg:min-w-0 lg:flex-1">
           <ul className="divide-y divide-border-default">
             {solution.problems.rows.map((row) => (
@@ -41,10 +46,11 @@ export function SolutionView({ solution, others, othersTitle, offerAction, onSel
             ))}
           </ul>
         </Panel>
+        {'decisions' in solution && <DecisionsPanel decisions={solution.decisions} />}
       </div>
 
       <Panel title={solution.layers.title} meta={solution.layers.meta}>
-        <LayerGrid layers={solution.layers.items} columns={4} />
+        <LayerGrid layers={solution.layers.items} columns={solution.layers.columns ?? 4} />
       </Panel>
 
       {(metrics || alerts) && (
@@ -91,5 +97,20 @@ export function SolutionView({ solution, others, othersTitle, offerAction, onSel
         </ul>
       </div>
     </div>
+  )
+}
+
+function DecisionsPanel({ decisions }: { decisions: Decisions }) {
+  return (
+    <Panel title={decisions.title} className="lg:min-w-0 lg:flex-1">
+      <div className="flex flex-col gap-3.5 p-4">
+        <ul className="flex flex-col gap-3.5">
+          {decisions.items.map((item) => (
+            <DecisionItem key={item.point} as="li" point={item.point} reason={item.reason} />
+          ))}
+        </ul>
+        <p className="border-t border-border-default pt-3.5 text-mono-s text-text-primary">{decisions.stack}</p>
+      </div>
+    </Panel>
   )
 }

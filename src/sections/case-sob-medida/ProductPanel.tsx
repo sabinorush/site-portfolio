@@ -1,12 +1,12 @@
 import { Button } from '@/components/Button'
 import { LogRow } from '@/components/LogRow'
 import { Panel } from '@/components/Panel'
-import type { LocalSiteMock, LogMock, Solution } from '@/data/case-sob-medida'
+import type { LocalSiteMock, LogMock, Product } from '@/data/case-sob-medida'
 import { KpiRow } from './KpiRow'
 import { StorePanel } from './StorePanel'
 
 // Left panel of the "Produto" band: what the client's customer sees, then three short facts.
-export function ProductPanel({ product }: { product: Solution['product'] }) {
+export function ProductPanel({ product }: { product: Product }) {
   const { mock } = product
   if (mock.kind === 'store') return <StorePanel title={product.title} mock={mock} kpis={product.kpis} />
 
