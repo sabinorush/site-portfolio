@@ -1,4 +1,4 @@
-// Copy of the profile sections (Ciclo, Experiência, Contato), as approved in Figma.
+// Copy of the profile sections (Ciclo, Experiência, Contato). Career facts follow his LinkedIn CV (Dec 2026).
 
 export const ciclo = {
   title: 'Onde eu atuo no ciclo de um sistema',
@@ -53,33 +53,33 @@ export const experiencia = {
   chipGroups: [
     {
       label: 'Stack principal',
-      chips: ['TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'AWS', 'Docker', 'APIs REST', 'Clean Architecture'],
+      chips: ['TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'AWS', 'Serverless', 'Docker', 'Redis'],
     },
     {
       label: 'Também uso',
-      chips: ['React', 'Next.js', 'LLMs: OpenAI e Claude', 'Tool calling', 'Agentes de voz (LiveKit)', 'n8n'],
+      chips: ['React', 'Next.js', 'n8n', 'OpenAI API', 'Tool calling', 'Agentes de voz (LiveKit)', 'OpenSearch'],
     },
   ],
   timeline: [
     {
       period: '2025 – 2026',
       title: 'Engenheiro de software · Escale',
-      body: 'Agente de voz com IA (LiveKit, OpenAI) integrado aos sistemas da Toyota e da Escale, em AWS Lambda e SQS: conversão de leads de 1,5% para 2,5%. Migrei o softphone Electron para Vite, com build 60% mais rápido.',
+      body: 'Plataforma de telefonia: discador em Node.js com AWS Lambda e SQS dentro das regras da Anatel, registro das chamadas (CDR) no OpenSearch e integrações de um agente de voz com IA (LiveKit, n8n, RAG) que converteu cerca de 10% de uma base de 500 leads.',
     },
     {
-      period: '2023 – 2024',
-      title: 'Desenvolvedor e analista de pré-venda · Fortics',
-      body: 'Análise de viabilidade e orçamento de projetos, onboarding de novos desenvolvedores e webinars com cases de clientes.',
-    },
-    {
-      period: '2022 – 2023',
+      period: '2022 – 2025',
       title: 'Desenvolvedor de software · Fortics',
-      body: 'Chatbots no sz-chat integrados a CRMs e ERPs, e APIs REST em Node.js conectando o sz-chat ao n8n e ao Make.',
+      body: 'Chatbots do sz-chat integrados a APIs de terceiros em Node.js, automações com n8n e Make, IA com a API da OpenAI e relatórios no Looker Studio. Na pré-venda, orçamento de projetos e apresentação da plataforma a clientes.',
     },
     {
       period: '2025 – 2027',
       title: 'Análise e Desenvolvimento de Sistemas · FAM',
-      body: 'Faculdade das Américas, em andamento. Na Alura: Engenharia de Software (ago 2026) e AI-Native Software Engineering (set 2026).',
+      body: 'Centro Universitário FAM, em andamento. Certificação AI-Native Software Engineering.',
+    },
+    {
+      period: '2021',
+      title: 'Bootcamp de desenvolvimento web · Generation Brasil',
+      body: 'Curso intensivo de desenvolvimento web, de setembro a dezembro.',
     },
   ],
 }
@@ -97,7 +97,7 @@ export const contato = {
     actionLabel: 'Ver perfil',
     details: [
       // No company line: the official LinkedIn badge shows whatever the profile says.
-      { label: 'Formação', value: 'Faculdade das Américas (FAM)' },
+      { label: 'Formação', value: 'Centro Universitário FAM' },
     ],
   },
 }

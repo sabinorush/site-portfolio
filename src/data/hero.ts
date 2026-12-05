@@ -34,7 +34,7 @@ export const suggestedExchanges: AgentExchange[] = [
     id: 'experiencia',
     question: 'Você tem experiência com quê?',
     answer: [
-      'Back-end desde 2022 com Node.js, NestJS, TypeScript e AWS. Engenheiro de software na Escale e, antes, na Fortics. Cursando Análise e Desenvolvimento de Sistemas na FAM.',
+      'Back-end desde 2022 com Node.js, NestJS, TypeScript e AWS. Fui engenheiro de software na Escale e, antes, desenvolvedor na Fortics. Cursando Análise e Desenvolvimento de Sistemas na FAM.',
     ],
     tool: "buscar_curriculo('stack')",
   },
