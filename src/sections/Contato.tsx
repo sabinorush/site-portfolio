@@ -4,6 +4,7 @@ import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { LinkedInBadge } from '@/components/LinkedInBadge'
 import { contato } from '@/data/perfil'
+import { trackClick } from '@/lib/analytics'
 import { sectionIds, site } from '@/data/site'
 import { CopyEmailButton } from './perfil/CopyEmailButton'
 
@@ -37,7 +38,13 @@ export function Contato() {
             </h2>
             <p className="text-body-l text-text-secondary">{contato.lead}</p>
             <div className="flex flex-wrap gap-2.5">
-              <Button label={contato.linkedinLabel} href={site.linkedinUrl} target="_blank" rel="noopener noreferrer" />
+              <Button
+                label={contato.linkedinLabel}
+                href={site.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                {...trackClick('linkedin', 'contato')}
+              />
               <CopyEmailButton
                 email={site.email}
                 label={contato.copyEmailLabel}
@@ -48,6 +55,7 @@ export function Contato() {
             </div>
             <a
               href={`mailto:${site.email}`}
+              {...trackClick('email', 'contato')}
               className="rounded-sm text-mono-m text-text-secondary underline transition-colors hover:text-text-primary"
             >
               {site.email}

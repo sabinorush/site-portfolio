@@ -10,6 +10,7 @@ export function AgentAnswer({ exchange }: { exchange: AgentExchange }) {
       message={
         <RichText
           parts={exchange.answer}
+          place="agente"
           linkClassName="underline decoration-border-strong underline-offset-2 hover:decoration-current"
         />
       }
