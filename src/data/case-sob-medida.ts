@@ -5,7 +5,7 @@ import type { LayerCellProps } from '@/components/LayerCell'
 import type { MetricProps } from '@/components/Metric'
 import type { TelegramAlertTone } from '@/components/TelegramAlert'
 
-export type SolutionId = 'loja-virtual' | 'site-uma-pagina' | 'site-crm' | 'automacao'
+export type SolutionId = 'loja-virtual' | 'site-uma-pagina' | 'automacao'
 
 type Kpi = { label: string; value: string }
 
@@ -39,18 +39,12 @@ export type LocalSiteMock = {
   page: { name: string; info: string; services: { name: string; price: string }[]; primaryAction: string; secondaryAction: string }
 }
 
-export type CrmMock = {
-  kind: 'crm'
-  landing: { eyebrow: string; title: string; fields: string[]; action: string }
-  lead: { heading: string; name: string; details: string[] }
-}
-
 export type LogMock = {
   kind: 'log'
   rows: { time: string; text: string }[]
 }
 
-export type ProductMock = StoreMock | LocalSiteMock | CrmMock | LogMock
+export type ProductMock = StoreMock | LocalSiteMock | LogMock
 
 export type Solution = {
   id: SolutionId
@@ -308,121 +302,6 @@ const siteUmaPagina: Solution = {
   },
 }
 
-const siteCrm: Solution = {
-  id: 'site-crm',
-  title: 'Site que entrega leads prontos para o CRM',
-  challenge:
-    'Uma escola de idiomas investe em anúncios no Google e no Instagram, mas não sabe qual campanha vira matrícula. O formulário do site cai num e-mail que ninguém olha no fim de semana.',
-  flow: [
-    { title: 'Anúncio ou busca', detail: 'Google Ads · Instagram' },
-    { title: 'Landing page', detail: 'curso, preço, aula grátis' },
-    { title: 'Formulário', detail: 'nome, WhatsApp, curso + origem' },
-    { title: 'Integração', detail: 'webhook → fila → API do CRM', type: 'ai', badge: core },
-    { title: 'Vendedor avisado', detail: 'lead no CRM + aviso na hora' },
-  ],
-  product: {
-    title: 'Página e lead',
-    meta: 'Landing · CRM',
-    mock: {
-      kind: 'crm',
-      landing: {
-        eyebrow: 'Aula experimental grátis',
-        title: 'Inglês para negócios em 6 meses',
-        fields: ['Nome', 'WhatsApp', 'Curso: Inglês para negócios'],
-        action: 'Quero minha aula',
-      },
-      lead: {
-        heading: 'Novo lead no CRM · 09:12',
-        name: 'Juliana Alves',
-        details: ['origem: google / cpc', 'campanha: ingles-negocios', 'curso: Inglês para negócios', 'vendedor: Rafael · avisado'],
-      },
-    },
-    kpis: [
-      { label: 'Origem', value: 'em todo lead' },
-      { label: 'Aviso', value: 'em minutos' },
-      { label: 'Duplicados', value: 'barrados' },
-    ],
-  },
-  problems: {
-    title: 'Problema do negócio → solução',
-    rows: [
-      {
-        problem: 'Não sabe qual anúncio traz matrícula',
-        solution: '→ Origem, campanha e anúncio gravados em cada lead, do clique até a matrícula.',
-      },
-      { problem: 'Formulário cai num e-mail esquecido', solution: '→ Lead criado no CRM na hora, sem ninguém digitar nada.' },
-      { problem: 'Lead esfria no fim de semana', solution: '→ Vendedor avisado em minutos, com o que a pessoa preencheu.' },
-      { problem: 'Formulário longo afasta', solution: '→ Três campos, validação na hora e o resto perguntado na conversa.' },
-      { problem: 'Spam e lead repetido', solution: '→ Proteção contra robôs, e o mesmo telefone nunca vira dois leads.' },
-    ],
-  },
-  layers: {
-    title: 'Arquitetura em camadas',
-    meta: '4 camadas',
-    items: [
-      {
-        layer: 'Landing page',
-        description: 'Uma página por curso ou campanha, rápida e medida, com o formulário no topo.',
-        tools: 'Next.js · Vercel',
-      },
-      {
-        layer: 'Captura e origem',
-        description: 'Campanha e clique do anúncio guardados com o lead; consentimento da LGPD registrado.',
-        tools: 'UTM · gclid · Zod',
-      },
-      {
-        layer: 'Integração com o CRM',
-        description: 'Webhook entra numa fila e vai para a API do CRM com nova tentativa; nunca entra duas vezes.',
-        tools: 'Node.js · fila · RD Station',
-      },
-      {
-        layer: 'Medição',
-        description: 'Matrícula enviada de volta ao Google e ao Meta, para os anúncios otimizarem pelo que vende.',
-        tools: 'GA4 · API de conversões',
-      },
-    ],
-  },
-  metrics: {
-    title: 'Leads que eu acompanho',
-    meta: 'valores de exemplo',
-    rows: [
-      [
-        { label: 'Leads no mês', value: '128', hint: 'site e anúncios' },
-        { label: 'Google Ads', value: '46', hint: 'R$ 18 por lead' },
-        { label: 'Instagram', value: '39', hint: 'R$ 22 por lead' },
-      ],
-      [
-        { label: 'Orgânico', value: '31', hint: 'busca e indicação' },
-        { label: 'Primeiro contato', value: '6 min', hint: 'meta: até 15 min' },
-        { label: 'Viraram matrícula', value: '17', hint: '13% dos leads' },
-      ],
-    ],
-  },
-  alerts: {
-    title: 'Avisos para o vendedor',
-    meta: 'exemplo',
-    bot: 'Leads da escola',
-    items: [
-      {
-        tone: 'resolved',
-        message: 'Novo lead: Juliana, Inglês para negócios. Origem: Google Ads, campanha ingles-negocios.',
-        time: '09:12',
-      },
-      { tone: 'warning', message: 'Juliana está sem contato há 15 min. Passando para o próximo vendedor.', time: '09:27' },
-      {
-        tone: 'resolved',
-        message: 'Matrícula fechada: Juliana, Inglês para negócios. Conversão enviada ao Google Ads.',
-        time: '16:40',
-      },
-    ],
-  },
-  offer: {
-    title: 'Site + CRM',
-    body: 'Todo formulário do site vira lead no CRM, com origem e campanha, e o vendedor é avisado na hora.',
-    chain: 'formulário → webhook → CRM',
-  },
-}
-
 const automacao: Solution = {
   id: 'automacao',
   title: 'Pedidos andando sozinhos entre os sistemas',
@@ -536,7 +415,7 @@ const automacao: Solution = {
 
 export const caseSobMedida = {
   /** Order of the cards in "Outros sistemas"; the open solution is left out. */
-  solutions: [lojaVirtual, siteUmaPagina, siteCrm, automacao],
+  solutions: [lojaVirtual, siteUmaPagina, automacao],
   defaultSolution: 'loja-virtual' as SolutionId,
   othersTitle: 'Outros sistemas sob medida que eu construo',
   offerAction: 'Ver solução →',
