@@ -1,4 +1,6 @@
-// Placeholder from W0: replaced by the section agent that owns this file.
+import { SiteHeader } from '@/components/SiteHeader'
+
+// Figma "Header" (7:3 desktop, 11:5 mobile): an instance of the shared SiteHeader, sticky at the top.
 export function Header() {
-  return <header aria-label="Cabeçalho" className="min-h-40 border-t border-border-default" />
+  return <SiteHeader />
 }
