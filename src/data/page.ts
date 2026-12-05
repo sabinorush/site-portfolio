@@ -11,9 +11,5 @@ export const solutionsIntro = {
 
 export const footer = {
   signature: 'Gustavo Sabino',
-  links: [
-    { label: 'LinkedIn', href: site.linkedinUrl },
-    ' · ',
-    { label: 'GitHub', href: site.githubUrl },
-  ] satisfies RichText,
+  links: [{ label: 'GitHub', href: site.githubUrl }] satisfies RichText,
 } as const
