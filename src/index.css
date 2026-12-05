@@ -70,7 +70,7 @@
   --container-page: 1180px;
 }
 
-/* Text styles. Mobile variants exist only for the two display sizes: use e.g. "text-display-h1-mobile md:text-display-h1". */
+/* Text styles. Mobile variants exist only for the two display sizes: use e.g. "text-display-h1-mobile lg:text-display-h1". */
 @utility text-display-h1 {
   font-size: 58px;
   line-height: 1.06;
@@ -168,6 +168,11 @@
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
+    /* Anchor targets stop below the sticky header: two rows tall on mobile, one row (71px) from lg. */
+    scroll-padding-top: 7rem;
+    @variant lg {
+      scroll-padding-top: 4.5rem;
+    }
   }
   body {
     @apply bg-bg-page font-sans text-text-primary text-body-m antialiased;

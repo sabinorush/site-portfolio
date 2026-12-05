@@ -1,5 +1,4 @@
-import type { ComponentProps } from 'react'
-import { clsx } from 'clsx'
+import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 /*
@@ -12,25 +11,35 @@ export type ChatBubbleTone = 'outgoing' | 'incoming' | 'handoff'
 
 export type ChatBubbleProps = Omit<ComponentProps<'div'>, 'children'> & {
   tone: ChatBubbleTone
-  message: string
+  message: ReactNode
   /** Mono line under the message, e.g. the tool the agent called. Shown for incoming and handoff. */
   tool?: string
   /** "digitando…" state: pass the label as `message`; the bubble is dimmed and pulses. */
   typing?: boolean
+  /** Whether the typing state is announced to screen readers. Turn off where the surrounding transcript already is. */
+  announceTyping?: boolean
 }
 
+// Figma corners: 12px, with a 4px corner on the speaker's side.
 const toneClasses: Record<ChatBubbleTone, string> = {
-  outgoing: 'self-end rounded-br-sm border-border-accent bg-bg-accent-subtle',
-  incoming: 'self-start rounded-bl-sm border-border-default bg-bg-raised',
-  handoff: 'self-start rounded-bl-sm border-border-default bg-bg-raised',
+  outgoing: 'self-end rounded-br-[4px] border-border-accent bg-bg-accent-subtle',
+  incoming: 'self-start rounded-bl-[4px] border-border-default bg-bg-raised',
+  handoff: 'self-start rounded-bl-[4px] border-border-default bg-bg-raised',
 }
 
-// Text-style utilities go through clsx, not cn: tailwind-merge would drop text-body-s/text-mono-s next to a text color.
-export function ChatBubble({ tone, message, tool, typing = false, className, ...props }: ChatBubbleProps) {
+export function ChatBubble({
+  tone,
+  message,
+  tool,
+  typing = false,
+  announceTyping = true,
+  className,
+  ...props
+}: ChatBubbleProps) {
   return (
     <div
       className={cn(
-        'flex w-fit max-w-full flex-col gap-1 rounded-lg border px-3 py-2.25 break-words',
+        'flex w-fit max-w-full flex-col gap-1 rounded-[12px] border px-3 py-2.25 break-words',
         toneClasses[tone],
         typing && 'opacity-60',
         className,
@@ -38,13 +47,13 @@ export function ChatBubble({ tone, message, tool, typing = false, className, ...
       {...props}
     >
       <p
-        className={clsx('text-body-s text-text-primary', typing && 'animate-pulse motion-reduce:animate-none')}
-        aria-live={typing ? 'polite' : undefined}
+        className={cn('text-body-s text-text-primary', typing && 'animate-pulse motion-reduce:animate-none')}
+        aria-live={typing && announceTyping ? 'polite' : undefined}
       >
         {message}
       </p>
       {tool && tone !== 'outgoing' && (
-        <p className={clsx('text-mono-s', tone === 'handoff' ? 'text-text-warning' : 'text-text-accent')}>{tool}</p>
+        <p className={cn('text-mono-s', tone === 'handoff' ? 'text-text-warning' : 'text-text-accent')}>{tool}</p>
       )}
     </div>
   )

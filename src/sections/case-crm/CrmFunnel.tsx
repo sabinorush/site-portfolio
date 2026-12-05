@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { LayoutGroup, motion, useInView, useReducedMotion } from 'motion/react'
 import { KanbanCard } from '@/components/KanbanCard'
 import { LogRow } from '@/components/LogRow'
+import { PanelHeader } from '@/components/PanelHeader'
 import { caseCrm } from '@/data/case-crm'
 import { cn } from '@/lib/utils'
 
@@ -52,16 +53,18 @@ export function CrmFunnel({ className }: { className?: string }) {
       ref={ref}
       className={cn('flex flex-col overflow-hidden rounded-lg border border-border-default bg-bg-surface', className)}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-border-default px-4 py-3">
-        <h3 className="min-w-0 flex-1 text-body-s-medium text-text-primary">{funnel.title}</h3>
-        <button
-          type="button"
-          onClick={control.onClick}
-          className="shrink-0 rounded-sm text-caption whitespace-nowrap text-text-secondary transition-colors hover:text-text-primary"
-        >
-          {control.label}
-        </button>
-      </div>
+      <PanelHeader
+        title={funnel.title}
+        action={
+          <button
+            type="button"
+            onClick={control.onClick}
+            className="shrink-0 rounded-sm text-caption whitespace-nowrap text-text-secondary transition-colors hover:text-text-primary"
+          >
+            {control.label}
+          </button>
+        }
+      />
 
       <LayoutGroup id="crm-funnel">
         <div className="flex flex-col gap-2.5 px-4 pt-4 pb-2 lg:flex-row">

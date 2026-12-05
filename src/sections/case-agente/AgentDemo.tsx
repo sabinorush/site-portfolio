@@ -80,6 +80,7 @@ export function AgentDemo() {
                     tone="outgoing"
                     typing
                     message={demo.typing}
+                    announceTyping={false}
                     aria-hidden="true"
                     className={cn('col-start-1 row-start-1 self-start', agentWidth)}
                   />
