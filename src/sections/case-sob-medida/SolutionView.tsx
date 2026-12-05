@@ -16,18 +16,19 @@ type SolutionViewProps = {
   othersTitle: string
   offerAction: string
   onSelect: (id: SolutionId) => void
+  headingId: string
 }
 
 /*
   One solution of the case (Figma 9:184 desktop, 11:153 mobile): header, flow, "Produto" band, architecture,
   observability (when the solution has it) and the cards of the other solutions.
 */
-export function SolutionView({ solution, others, othersTitle, offerAction, onSelect }: SolutionViewProps) {
+export function SolutionView({ solution, others, othersTitle, offerAction, onSelect, headingId }: SolutionViewProps) {
   const { metrics, alerts } = solution
 
   return (
     <div className="flex flex-col gap-7">
-      <CaseHeader title={solution.title} challenge={solution.challenge} />
+      <CaseHeader title={solution.title} challenge={solution.challenge} headingId={headingId} />
 
       <FlowDiagram nodes={solution.flow} />
 

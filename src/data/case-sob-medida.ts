@@ -538,7 +538,6 @@ export const caseSobMedida = {
   /** Order of the cards in "Outros sistemas"; the open solution is left out. */
   solutions: [lojaVirtual, siteUmaPagina, siteCrm, automacao],
   defaultSolution: 'loja-virtual' as SolutionId,
-  sectionLabel: 'Case: sistema sob medida',
   othersTitle: 'Outros sistemas sob medida que eu construo',
   offerAction: 'Ver solução →',
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Container } from '@/components/Container'
 import { caseSobMedida, type SolutionId } from '@/data/case-sob-medida'
@@ -9,7 +9,8 @@ import { SolutionView } from './case-sob-medida/SolutionView'
   content, scrolls back to the top of the section and moves focus to the new title.
 */
 export function CaseSobMedida() {
-  const { solutions, defaultSolution, sectionLabel, othersTitle, offerAction } = caseSobMedida
+  const { solutions, defaultSolution, othersTitle, offerAction } = caseSobMedida
+  const headingId = useId()
   const [currentId, setCurrentId] = useState<SolutionId>(defaultSolution)
   const [switched, setSwitched] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
@@ -31,16 +32,12 @@ export function CaseSobMedida() {
     const section = sectionRef.current
     if (!section) return
     section.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' })
-    // CaseHeader renders the h2; it takes focus only from script, so it stays out of the tab order.
-    const heading = section.querySelector('h2')
-    if (heading) {
-      heading.tabIndex = -1
-      heading.focus({ preventScroll: true })
-    }
-  }, [currentId, reduceMotion])
+    // CaseHeader gives the h2 tabIndex -1: it takes focus from script but stays out of the tab order.
+    document.getElementById(headingId)?.focus({ preventScroll: true })
+  }, [currentId, reduceMotion, headingId])
 
   return (
-    <section ref={sectionRef} aria-label={sectionLabel} className="border-t border-border-default py-14 lg:py-24">
+    <section ref={sectionRef} aria-labelledby={headingId} className="border-t border-border-default py-14 lg:py-24">
       <Container>
         <motion.div
           key={solution.id}
@@ -54,6 +51,7 @@ export function CaseSobMedida() {
             othersTitle={othersTitle}
             offerAction={offerAction}
             onSelect={select}
+            headingId={headingId}
           />
         </motion.div>
       </Container>
