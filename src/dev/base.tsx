@@ -124,7 +124,6 @@ export function BaseGallery() {
         <LinkedInBadge
           headline="Engenheiro de software back-end"
           details={[
-            { label: 'Empresa', value: 'Empresa atual', pending: true },
             { label: 'Formação', value: 'Centro Universitário FAM' },
           ]}
           actionLabel="Ver perfil"

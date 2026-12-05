@@ -86,7 +86,7 @@ export const experiencia = {
 
 export const contato = {
   title: 'Meus contatos',
-  lead: 'Me chame no LinkedIn ou por e-mail. Respondo pessoalmente.',
+  lead: 'Me chame no LinkedIn ou por e-mail.',
   linkedinLabel: 'Me chamar no LinkedIn',
   copyEmailLabel: 'Copiar e-mail',
   copiedLabel: 'Copiado',
@@ -96,7 +96,6 @@ export const contato = {
     headline: 'Engenheiro de software back-end',
     actionLabel: 'Ver perfil',
     details: [
-      // No company line: the official LinkedIn badge shows whatever the profile says.
       { label: 'Formação', value: 'Centro Universitário FAM' },
     ],
   },
