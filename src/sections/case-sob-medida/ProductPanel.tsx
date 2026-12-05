@@ -11,7 +11,7 @@ export function ProductPanel({ product }: { product: Product }) {
   if (mock.kind === 'store') return <StorePanel title={product.title} mock={mock} kpis={product.kpis} />
 
   return (
-    <Panel title={product.title} meta={product.meta} className="lg:min-w-0 lg:flex-1">
+    <Panel titleAs="h4" title={product.title} meta={product.meta} className="lg:min-w-0 lg:flex-1">
       {mock.kind === 'local-site' && <LocalSite mock={mock} />}
       {mock.kind === 'log' && <Log mock={mock} />}
       <KpiRow kpis={product.kpis} />

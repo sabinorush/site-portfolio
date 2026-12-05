@@ -36,7 +36,7 @@ export function StorePanel({ title, mock, kpis }: { title: string; mock: StoreMo
   return (
     <section className="flex flex-col overflow-hidden rounded-lg border border-border-default bg-bg-surface lg:min-w-0 lg:flex-1">
       <div className="flex w-full items-center gap-3 border-b border-border-default pr-4">
-        <PanelHeader title={title} className="min-w-0 flex-1 border-b-0 pr-0" />
+        <PanelHeader titleAs="h4" title={title} className="min-w-0 flex-1 border-b-0 pr-0" />
         <div role="tablist" aria-label={title} className="flex shrink-0 items-center gap-1 text-caption text-text-secondary">
           {tabOrder.map((t, i) => (
             <span key={t} className="flex items-center gap-1">

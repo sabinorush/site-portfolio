@@ -84,6 +84,7 @@ export function LeadJourney({ journey, className }: { journey: LeadJourneyData; 
       className={cn('flex flex-col overflow-hidden rounded-lg border border-border-default bg-bg-surface', className)}
     >
       <PanelHeader
+        titleAs="h4"
         title={journey.title}
         action={
           <button

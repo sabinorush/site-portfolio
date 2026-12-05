@@ -619,7 +619,21 @@ const automacao: Solution = {
 }
 
 export const caseSobMedida = {
-  /** Order of the cards in "Outros sistemas"; the open solution is left out. */
+  // Opening of the section (Figma 54:114 desktop, 54:252 mobile).
+  intro: {
+    title: 'Seu software sob medida',
+    description:
+      'Quando a ferramenta pronta não encaixa, eu construo a sua: site, back-end, integrações e o painel que a operação usa.',
+    promises: [
+      { point: 'Regras do seu negócio.', reason: 'O sistema segue o seu processo, não o contrário.' },
+      { point: 'Seus dados com você.', reason: 'Código e banco de dados são seus.' },
+      { point: 'Integra com o que você já usa.', reason: 'WhatsApp, CRM, ERP, planilhas e meios de pagamento.' },
+    ],
+    tabsLabel: 'Quatro exemplos',
+    /** Accessible name of the tab list. */
+    tabsName: 'Exemplos de software sob medida',
+  },
+  /** Order of the tabs and of the cards in "Outros sistemas" (the open solution is left out of the cards). */
   solutions: [lojaVirtual, siteUmaPagina, siteCrm, automacao],
   defaultSolution: 'loja-virtual' as SolutionId,
   othersTitle: 'Outros sistemas sob medida que eu construo',
