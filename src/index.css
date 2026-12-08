@@ -176,19 +176,6 @@
   letter-spacing: -0.055em;
   font-weight: 600;
 }
-/* Values of the proof row under the hero ("2022", "Node.js · TypeScript · AWS"). */
-@utility text-proof {
-  font-size: 28px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 500;
-}
-@utility text-proof-mobile {
-  font-size: 22px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 500;
-}
 /* Links of the open mobile menu. */
 @utility text-menu-link {
   font-size: 32px;
