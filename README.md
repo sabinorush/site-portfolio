@@ -21,11 +21,9 @@ npm run lint
 npm run preview
 ```
 
-`/preview.html` (só no `npm run dev`) é uma galeria com todos os componentes, para comparar com o Figma.
-
 ## Design
 
-O Figma é a fonte de verdade: páginas Fundamentos (tokens), Componentes, Home / Desktop (1440), Home / Mobile (390), Estados (quadros das animações) e Sob medida · variações.
+O Figma é a fonte de verdade: páginas Fundamentos (tokens), Componentes, **portfolio-desktop-v2** (home em 1440, um quadro por projeto em destaque, respostas do agente e entrada animada) e **portfolio-mobile-v2** (home em 390, menu aberto e um quadro por projeto em destaque).
 
 - **Cores:** utilitários com o caminho da variável do Figma, como `bg-bg-surface`, `text-text-secondary` e `border-border-default`.
 - **Tipografia:** um utilitário por estilo de texto, como `text-body-m`, `text-heading-h3` e `text-display-h1-mobile lg:text-display-h1`.
@@ -36,12 +34,14 @@ O Figma é a fonte de verdade: páginas Fundamentos (tokens), Componentes, Home 
 
 ```
 src/
-├── components/   # componentes do design system (Button, Panel, ChatBubble, FlowDiagram…)
+├── components/   # componentes do design system (Button, ChatBubble, QuestionChip, Tag, SiteHeader…)
 ├── sections/     # uma seção da página por arquivo, com subpastas para as partes de cada uma
 ├── data/         # todo o texto do site, tipado (site.ts tem nome, links e e-mail)
-├── dev/          # galeria de componentes do /preview.html
-├── lib/utils.ts  # cn(): junta classes e conhece os utilitários de texto
+├── lib/          # cn() em utils.ts, eventos entre seções (page-events.ts), entrada animada (entry.ts)
+├── styles/       # tokens e estilos de texto de uma seção só (projetos.css, secoes.css)
 └── index.css     # tokens, estilos de texto e regras globais
 ```
 
 O texto fica em `src/data` para que uma versão em inglês possa voltar sem mexer nos componentes.
+
+O formulário de Contato envia para o Formspree (endpoint em `src/data/site.ts`).

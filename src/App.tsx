@@ -1,9 +1,7 @@
 import { Header } from '@/sections/Header'
 import { Hero } from '@/sections/Hero'
-import { SolutionsIntro } from '@/sections/SolutionsIntro'
-import { CaseAgente } from '@/sections/CaseAgente'
-import { CaseSobMedida } from '@/sections/CaseSobMedida'
-import { Ciclo } from '@/sections/Ciclo'
+import { Servicos } from '@/sections/Servicos'
+import { Projetos } from '@/sections/Projetos'
 import { Experiencia } from '@/sections/Experiencia'
 import { Contato } from '@/sections/Contato'
 import { Footer } from '@/sections/Footer'
@@ -14,10 +12,8 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <SolutionsIntro />
-        <CaseAgente />
-        <CaseSobMedida />
-        <Ciclo />
+        <Servicos />
+        <Projetos />
         <Experiencia />
         <Contato />
       </main>

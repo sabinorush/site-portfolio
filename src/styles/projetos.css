@@ -1,0 +1,97 @@
+/* Projetos section: tokens and text styles that only it uses. */
+
+/*
+  The phones in the highlight imitate client apps (a light shop, a chat, a CRM), so they use their own
+  illustration colors instead of the site tokens. They are plain variables read with classes like
+  bg-(--phone-ink): a color declared in an @theme block here is wiped by the "--color-*: initial" reset in
+  index.css, which comes after this file's import. The journey animations also mix them with color-mix().
+*/
+:root {
+  --phone-body: #1c201e;
+  --phone-edge: #3a423e;
+  --phone-screen: #f6f4ef;
+  --phone-card: #ffffff;
+  --phone-ink: #161816;
+  --phone-muted: #6b6f68;
+  --phone-faint: #9a9f99;
+  --phone-line: #e2ddd2;
+  --phone-pending: #d6d2c8;
+  --phone-positive: #0f8a58;
+  --phone-warning: #b45309;
+  --phone-positive-subtle: #e3f1e8;
+  --phone-navy: #1f3b5c;
+
+  /* Landing page: the search results and the joinery's warm page. */
+  --landing-search: #f1f3f2;
+  --landing-skeleton: #e7e9e8;
+  --landing-paper: #f7f3ec;
+  --landing-wood: #6b4226;
+
+  /* Redesign: the bakery's new site, and the old one with its dated colors. */
+  --bakery-paper: #fbf6ee;
+  --bakery-brown: #3b2a1d;
+  --old-site-banner: #f5d547;
+  --old-site-alert: #7a1f1f;
+  --old-site-link: #1d4ed8;
+  --old-site-image: #ececec;
+  --old-site-caption: #8a8a8a;
+  --old-site-text: #555555;
+  --old-site-thumb: #e3e3e3;
+  --old-site-line: #e5e5e5;
+
+  /* WhatsApp: the chat background, the patient's bubbles and the "priority" notice. */
+  --chat-wallpaper: #ece9e2;
+  --chat-sent: #d9f2e2;
+  --chat-priority: #fbecc8;
+  --chat-priority-text: #8a5a00;
+
+  /* Automation: the inbox, the spreadsheet and the team's Telegram group. */
+  --sheet-line: #e2e2de;
+  --sheet-head: #f3f3f0;
+  --sheet-new-row: #e3f4ea;
+  --sheet-card: #f5f5f2;
+  --inbox-avatar: #c8553d;
+  --team-wallpaper: #e8edf1;
+  --team-avatar: #3a6ea5;
+  --team-sent: #dcefd9;
+
+  /* CRM: the agent chat and the funnel. */
+  --crm-wallpaper: #f2f4f6;
+  --crm-sent: #dbe7f3;
+
+  /* Dashed outline of the "Tem um projeto parecido?" cell and the dividers of the mobile list. */
+  --projetos-line-strong: #9aa49e;
+}
+
+@theme {
+  --drop-shadow-phone: 0 18px 20px rgb(0 0 0 / 0.35);
+  --shadow-phone-notification: 0 4px 12px rgb(0 0 0 / 0.1);
+}
+
+/* Title of the project in the highlight. Use "text-project-title-mobile lg:text-project-title". */
+@utility text-project-title {
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+@utility text-project-title-mobile {
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+/* Title of a project in the grid (desktop) and in the list (mobile). */
+@utility text-project-card {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+@utility text-project-card-mobile {
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}

@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Product Art/Mochila" clip-path="url(#clip0_0_236)">
+<path id="Vector" d="M240 0H0V240H240V0Z" fill="url(#paint0_linear_0_236)"/>
+<path id="Vector_2" d="M120 203C149.823 203 174 199.866 174 196C174 192.134 149.823 189 120 189C90.1766 189 66 192.134 66 196C66 199.866 90.1766 203 120 203Z" fill="black" fill-opacity="0.12"/>
+<path id="Vector_3" d="M106 54C115.333 40.6667 124.667 40.6667 134 54" stroke-width="7" stroke-linecap="round" stroke="#23394A"/>
+<path id="Vector_4" d="M142 52H98C83.6406 52 72 63.6406 72 78V166C72 180.359 83.6406 192 98 192H142C156.359 192 168 180.359 168 166V78C168 63.6406 156.359 52 142 52Z" fill="#2F4858"/>
+<path id="Vector_5" d="M72 84C72 62.6667 82.6667 52 104 52H136C157.333 52 168 62.6667 168 84V92C136 101.333 104 101.333 72 92V84Z" fill="#3A5A6E"/>
+<path id="Vector_6" d="M138 122H102C94.268 122 88 128.268 88 136V162C88 169.732 94.268 176 102 176H138C145.732 176 152 169.732 152 162V136C152 128.268 145.732 122 138 122Z" fill="#3F5F73"/>
+<path id="Vector_7" d="M96 134H144" stroke-width="2" stroke="#26404F"/>
+<path id="Vector_8" d="M144 131.5C144 130.119 142.881 129 141.5 129C140.119 129 139 130.119 139 131.5V139.5C139 140.881 140.119 142 141.5 142C142.881 142 144 140.881 144 139.5V131.5Z" fill="#D9B86C"/>
+<path id="Vector_9" d="M126 102H114C112.895 102 112 102.895 112 104V110C112 111.105 112.895 112 114 112H126C127.105 112 128 111.105 128 110V104C128 102.895 127.105 102 126 102Z" fill="#C79A5B"/>
+<path id="Vector_10" d="M83 101C83 99.3431 81.6569 98 80 98C78.3431 98 77 99.3431 77 101V175C77 176.657 78.3431 178 80 178C81.6569 178 83 176.657 83 175V101Z" fill="white" fill-opacity="0.08"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_236" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DBE8EE"/>
+<stop offset="1" stop-color="#C2D6DF"/>
+</linearGradient>
+<clipPath id="clip0_0_236">
+<rect width="240" height="240" fill="white"/>
+</clipPath>
+</defs>
+</svg>
