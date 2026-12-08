@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Product Art/Bon&#195;&#169;" clip-path="url(#clip0_0_258)">
+<path id="Vector" d="M240 0H0V240H240V0Z" fill="url(#paint0_linear_0_258)"/>
+<path id="Vector_2" d="M128 176C172.183 176 208 173.314 208 170C208 166.686 172.183 164 128 164C83.8172 164 48 166.686 48 170C48 173.314 83.8172 176 128 176Z" fill="black" fill-opacity="0.12"/>
+<path id="Vector_3" d="M56 150C56 111.333 74.6667 90.6667 112 88C146.667 86.6667 166.667 104 172 140V150H56Z" fill="#4A5D23"/>
+<path id="Vector_4" d="M66 134C68.6667 114 80 101.333 100 96C86.6667 106.667 79.3333 122 78 142L66 134Z" fill="white" fill-opacity="0.12"/>
+<path id="Vector_5" d="M112 88C106.667 106.667 105.333 127.333 108 150" stroke-width="2" stroke="#3D4E1C"/>
+<path id="Vector_6" d="M140 94C146.667 111.333 150 130 150 150" stroke-width="2" stroke="#3D4E1C"/>
+<path id="Vector_7" d="M86 116.5C87.3807 116.5 88.5 115.381 88.5 114C88.5 112.619 87.3807 111.5 86 111.5C84.6193 111.5 83.5 112.619 83.5 114C83.5 115.381 84.6193 116.5 86 116.5Z" fill="#3A4A1B"/>
+<path id="Vector_8" d="M172 144H56V152H172V144Z" fill="#3F501D"/>
+<path id="Vector_9" d="M158 144C183.333 141.333 202.667 144.667 216 154C206.667 159.333 191.333 161.333 170 160L156 158L158 144Z" fill="#3A4A1B"/>
+<path id="Vector_10" d="M112 91C115.866 91 119 89.6569 119 88C119 86.3431 115.866 85 112 85C108.134 85 105 86.3431 105 88C105 89.6569 108.134 91 112 91Z" fill="#3A4A1B"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_258" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EBEEDF"/>
+<stop offset="1" stop-color="#D9DFC4"/>
+</linearGradient>
+<clipPath id="clip0_0_258">
+<rect width="240" height="240" fill="white"/>
+</clipPath>
+</defs>
+</svg>

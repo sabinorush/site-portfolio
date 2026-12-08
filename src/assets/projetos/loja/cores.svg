@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="66" height="16" viewBox="0 0 66 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cores" clip-path="url(#clip0_0_455)">
+<circle id="Cor selecionada" cx="8" cy="8" r="9" fill="#C8553D" stroke-width="2" stroke="#161816"/>
+<g id="Cor">
+<circle cx="33" cy="8" r="8" fill="#1D1F1D"/>
+<circle cx="33" cy="8" r="7.5" stroke="black" stroke-opacity="0.12"/>
+</g>
+<g id="Cor_2">
+<circle cx="58" cy="8" r="8" fill="#ECE6DA"/>
+<circle cx="58" cy="8" r="7.5" stroke="black" stroke-opacity="0.12"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_455">
+<rect width="66" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>

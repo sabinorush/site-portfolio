@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Product Art/Camiseta" clip-path="url(#clip0_0_288)">
+<path id="Vector" d="M240 0H0V240H240V0Z" fill="url(#paint0_linear_0_288)"/>
+<path id="Vector_2" d="M120 205C154.242 205 182 201.866 182 198C182 194.134 154.242 191 120 191C85.7583 191 58 194.134 58 198C58 201.866 85.7583 205 120 205Z" fill="black" fill-opacity="0.1"/>
+<path id="Vector_3" d="M96 50C112 62 128 62 144 50L176 62L200 96L178 110L168 100V186C136 190 104 190 72 186V100L62 110L40 96L64 62L96 50Z" fill="#C8553D"/>
+<path id="Vector_4" d="M144 50L176 62L200 96L178 110L168 100V186C161.333 187.333 154.667 188.333 148 189L150 92C151.333 74.6667 149.333 60.6667 144 50Z" fill="black" fill-opacity="0.08"/>
+<path id="Vector_5" d="M72 100L64 62L96 50C89.3333 63.3333 85.3333 78.6667 84 96V186C80 186 76 186 72 186V100Z" fill="white" fill-opacity="0.1"/>
+<path id="Vector_6" d="M178 110L200 96L196 89L174 103L178 110Z" fill="#A9432F"/>
+<path id="Vector_7" d="M62 110L40 96L44 89L66 103L62 110Z" fill="#A9432F"/>
+<path id="Vector_8" d="M72 179C104 183 136 183 168 179V186C136 190 104 190 72 186V179Z" fill="#A9432F"/>
+<path id="Vector_9" d="M98 50C112.667 60.6667 127.333 60.6667 142 50C127.333 55.3333 112.667 55.3333 98 50Z" fill="#7D2F21"/>
+<path id="Vector_10" d="M96 50C112 62 128 62 144 50" stroke-width="3" stroke="#A9432F"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_288" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F6E9E5"/>
+<stop offset="1" stop-color="#EBD2CB"/>
+</linearGradient>
+<clipPath id="clip0_0_288">
+<rect width="240" height="240" fill="white"/>
+</clipPath>
+</defs>
+</svg>

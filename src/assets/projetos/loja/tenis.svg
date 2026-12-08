@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Product Art/T&#195;&#170;nis" clip-path="url(#clip0_0_398)">
+<path id="Vector" d="M240 0H0V240H240V0Z" fill="url(#paint0_linear_0_398)"/>
+<path id="Vector_2" d="M122 186C171.706 186 212 183.314 212 180C212 176.686 171.706 174 122 174C72.2944 174 32 176.686 32 180C32 183.314 72.2944 186 122 186Z" fill="black" fill-opacity="0.12"/>
+<path id="Vector_3" d="M40 156C38.6667 137.333 45.3333 125.333 60 120L104 106C112 103.333 118.667 98.6667 124 92L138 84C146 80 153.333 81.3333 160 88L176 112C192 118.667 202.667 128 208 140L210 156H40Z" fill="#2B2B2B"/>
+<path id="Vector_4" d="M40 156C40 142.667 46 133.333 58 128L84 122C76 134 72.6667 145.333 74 156H40Z" fill="#3B3B3B"/>
+<path id="Vector_5" d="M136 86C146.667 80.6667 156.667 83.3333 166 94L174 110C162 103.333 150.667 99.3333 140 98L136 86Z" fill="#141414"/>
+<path id="Vector_6" d="M96 150C118.667 131.333 146 124 178 128L180 137C152 133.667 128 139 108 153L96 150Z" fill="#E9E4D8"/>
+<path id="Vector_7" d="M182 116C195.333 122.667 204 132.667 208 146H196C193.333 135.333 187.333 127.333 178 122L182 116Z" fill="#3DDC97" fill-opacity="0.9"/>
+<path id="Vector_8" d="M100 114L112 106" stroke-width="3" stroke-linecap="round" stroke="#E9E4D8"/>
+<path id="Vector_9" d="M110 108L122 100" stroke-width="3" stroke-linecap="round" stroke="#E9E4D8"/>
+<path id="Vector_10" d="M120 102L131 93" stroke-width="3" stroke-linecap="round" stroke="#E9E4D8"/>
+<path id="Vector_11" d="M36 154H206C211.333 154 214 156.667 214 162V166C214 172.667 210.667 176 204 176H46C36.6667 176 32 172.667 32 166V158C32 155.333 33.3333 154 36 154Z" fill="#F7F4EE"/>
+<path id="Vector_12" d="M212 166H34V169H212V166Z" fill="#D9D2C3"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_398" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EFE4D4"/>
+<stop offset="1" stop-color="#E2D0B6"/>
+</linearGradient>
+<clipPath id="clip0_0_398">
+<rect width="240" height="240" fill="white"/>
+</clipPath>
+</defs>
+</svg>

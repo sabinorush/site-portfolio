@@ -1,0 +1,51 @@
+/* O que eu faço, Experiência, Contato and Footer: tokens and text styles that only they use. */
+
+/* Content column of these sections: 1180 wide on the 1440 frame, 20px gutters on the 390 frame. */
+@utility secao-container {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--container-page) + 40px);
+  padding-inline: 20px;
+}
+
+/* Section title of "O que eu faço" and "Contato". Use "text-display-section-mobile lg:text-display-section". */
+@utility text-display-section {
+  font-size: 64px;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+@utility text-display-section-mobile {
+  font-size: 40px;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+/* Figma "Proposta/Display Section": the Experiência title. */
+@utility text-display-profile {
+  font-size: 52px;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+@utility text-display-profile-mobile {
+  font-size: 40px;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+/* Service group titles ("Sites", "IA") and the contact form title, which drops to 24px on mobile. */
+@utility text-heading-group {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+@utility text-heading-group-mobile {
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
