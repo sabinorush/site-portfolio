@@ -34,7 +34,7 @@ function Falls({
 }
 
 // Figma "Hero" (94:753 desktop, 127:1840 mobile): the big title, then the intro beside the agent chat
-// (stacked on mobile), then the proof row.
+// (stacked on mobile).
 export function Hero() {
   const reduceMotion = useReducedMotion() ?? false
 
@@ -79,24 +79,6 @@ export function Hero() {
             <AgentChat />
           </Falls>
         </div>
-
-        <Falls delay={entryDelays.proof}>
-          <dl className="flex flex-col border-y border-border-default lg:flex-row">
-            {hero.proof.map((item, index) => (
-              <div
-                key={item.label}
-                className={
-                  index === 0
-                    ? 'flex flex-col-reverse gap-1.5 py-5.5 lg:flex-1 lg:py-6 lg:pr-7'
-                    : 'flex flex-col-reverse gap-1.5 border-t border-border-default py-5.5 lg:flex-1 lg:border-t-0 lg:border-l lg:px-7 lg:py-6'
-                }
-              >
-                <dt className="text-mono-s text-text-secondary">{item.label}</dt>
-                <dd className="text-proof-mobile text-text-primary lg:text-proof">{item.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Falls>
       </Container>
     </section>
   )

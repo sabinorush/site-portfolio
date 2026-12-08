@@ -29,7 +29,6 @@ export const entryDelays = {
   lead: 0.42,
   actions: 0.46,
   chat: 0.54,
-  proof: 0.7,
   // Inside the chat: the welcome message, then the scripted first question.
   chatWelcome: 1.25,
   chatFirstQuestion: 1.9,

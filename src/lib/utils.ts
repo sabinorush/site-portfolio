@@ -27,8 +27,6 @@ const twMerge = extendTailwindMerge({
             "eyebrow",
             "display-hero",
             "display-hero-mobile",
-            "proof",
-            "proof-mobile",
             "menu-link",
             "project-title",
             "project-title-mobile",

@@ -119,9 +119,4 @@ export const hero = {
     send: 'Enviar',
     note: 'Respostas escritas por mim. Em breve, um agente de verdade.',
   },
-  proof: [
-    { value: '2022', label: 'back-end desde' },
-    { value: 'Node.js · TypeScript · AWS', label: 'stack principal' },
-    { value: 'Escale · Fortics', label: 'onde trabalhei' },
-  ],
 } as const
